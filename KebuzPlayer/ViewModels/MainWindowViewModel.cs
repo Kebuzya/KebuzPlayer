@@ -133,6 +133,8 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (value is null) return;
         CurrentPage = value.Page;
+        if (CurrentPage is SettingsViewModel settings)
+            settings.RefreshWindowsStartup();
         _settings.Current.ActiveTabIndex = Array.IndexOf(Tabs, value);
     }
 }

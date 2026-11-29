@@ -1,6 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <x:String x:Key="App.Description">Локальный музыкальный плеер</x:String>
+    <x:String x:Key="App.Starting">Запуск KebuzPlayer...</x:String>
+    <x:String x:Key="App.StartupError">Не удалось запустить KebuzPlayer. {0}</x:String>
     <x:String x:Key="Column.Album">АЛЬБОМ</x:String>
     <x:String x:Key="Column.Artist">ИСПОЛНИТЕЛЬ</x:String>
     <x:String x:Key="Column.Duration">ДЛИТ.</x:String>
@@ -227,6 +229,8 @@
     <x:String x:Key="Settings.Visualizer">ВИЗУАЛИЗАТОР</x:String>
     <x:String x:Key="Settings.WheelDropdowns">Колесо мыши переключает значения выпадающих списков</x:String>
     <x:String x:Key="Settings.Windows">ИНТЕГРАЦИЯ С WINDOWS</x:String>
+    <x:String x:Key="Settings.StartWithWindows">Запускать вместе с Windows</x:String>
+    <x:String x:Key="Settings.StartupError">Не удалось изменить автозагрузку. Проверьте её в параметрах Windows.</x:String>
     <x:String x:Key="Sort.Album">Альбом</x:String>
     <x:String x:Key="Sort.Artist">Исполнитель</x:String>
     <x:String x:Key="Sort.DateAdded">Дата добавления</x:String>

@@ -17,7 +17,7 @@
         Title="KebuzPlayer">
 
     <Panel>
-    <Grid RowDefinitions="34,44,Auto,*,106" IsVisible="{Binding !VizFullscreen}">
+    <Grid RowDefinitions="34,44,Auto,*,106" IsVisible="{Binding !VizFullscreen, FallbackValue=True}">
 
         <Border Grid.Row="0"
                 Background="{DynamicResource Surface}"
@@ -309,12 +309,24 @@
                 </StackPanel>
             </Grid>
         </Border>
+        <Border x:Name="StartupPanel" Grid.Row="1" Grid.RowSpan="4"
+                Background="{DynamicResource Bg}">
+            <StackPanel Spacing="12" Width="280"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock x:Name="StartupLabel" Classes="mono" FontSize="13"
+                           Text="{DynamicResource App.Starting}" TextWrapping="Wrap" TextAlignment="Center" />
+                <ProgressBar x:Name="StartupProgress" Width="132" Height="4"
+                             Foreground="{DynamicResource Acc}" Background="{DynamicResource InsetA70}"
+                             HorizontalAlignment="Center" IsIndeterminate="True" />
+            </StackPanel>
+        </Border>
     </Grid>
 
-    <Panel x:Name="VizFullscreenLayer" IsVisible="{Binding VizFullscreen}"
+    <Panel x:Name="VizFullscreenLayer" IsVisible="{Binding VizFullscreen, FallbackValue=False}"
            Background="{DynamicResource Bg}" DoubleTapped="VizFullscreen_DoubleTapped"
            PointerMoved="VizFullscreen_PointerMoved">
-        <c:VisualizerPanel Placement="Tab" Margin="0" />
+        <ContentControl x:Name="VizFullscreenHost"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
         <Border x:Name="VizHintBox"
                 HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,40"
                 Background="{DynamicResource InsetA70}"

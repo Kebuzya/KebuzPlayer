@@ -1,6 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <x:String x:Key="App.Description">Local music player</x:String>
+    <x:String x:Key="App.Starting">Starting KebuzPlayer...</x:String>
+    <x:String x:Key="App.StartupError">KebuzPlayer could not start. {0}</x:String>
     <x:String x:Key="Column.Album">ALBUM</x:String>
     <x:String x:Key="Column.Artist">ARTIST</x:String>
     <x:String x:Key="Column.Duration">TIME</x:String>
@@ -227,6 +229,8 @@
     <x:String x:Key="Settings.Visualizer">VISUALIZER</x:String>
     <x:String x:Key="Settings.WheelDropdowns">Mouse wheel changes dropdown values</x:String>
     <x:String x:Key="Settings.Windows">WINDOWS INTEGRATION</x:String>
+    <x:String x:Key="Settings.StartWithWindows">Start with Windows</x:String>
+    <x:String x:Key="Settings.StartupError">Could not update Windows startup. Check Startup apps in Windows Settings.</x:String>
     <x:String x:Key="Sort.Album">Album</x:String>
     <x:String x:Key="Sort.Artist">Artist</x:String>
     <x:String x:Key="Sort.DateAdded">Date added</x:String>

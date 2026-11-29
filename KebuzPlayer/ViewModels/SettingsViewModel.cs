@@ -82,6 +82,12 @@ public partial class SettingsViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private bool _isRegisteredWithWindows;
 
+    [ObservableProperty]
+    private bool _startsWithWindows;
+
+    [ObservableProperty]
+    private bool _hasStartupError;
+
     public OverlayStyleOption[] OverlayStyleOptions { get; } =
     [
         new(OverlayStyle.Modest, "OverlayStyle.Modest"),
@@ -151,6 +157,7 @@ public partial class SettingsViewModel : ViewModelBase, IDisposable
         _wheelDropdowns = settings.Current.WheelSelectsInDropdowns;
         _maximizeOverTaskbar = settings.Current.MaximizeOverTaskbar;
         _isRegisteredWithWindows = DefaultAppRegistration.IsRegistered();
+        RefreshWindowsStartup();
         _selectedOverlayStyle = OverlayStyleOptions.First(o => o.Value == settings.Current.OverlayStyle);
         _selectedPreviewBatch = PreviewBatchOptions.Contains(settings.Current.CoverPreviewBatch)
             ? settings.Current.CoverPreviewBatch
@@ -259,5 +266,36 @@ public partial class SettingsViewModel : ViewModelBase, IDisposable
         }
         catch { }
         IsRegisteredWithWindows = DefaultAppRegistration.IsRegistered();
+    }
+
+    public void RefreshWindowsStartup()
+    {
+        try
+        {
+            StartsWithWindows = Environment.ProcessPath is { } exePath && WindowsStartup.IsEnabled(exePath);
+        }
+        catch (Exception ex)
+        {
+            ErrorLog.Write(ex, "windows startup");
+            HasStartupError = true;
+        }
+    }
+
+    [RelayCommand]
+    private void ToggleWindowsStartup()
+    {
+        if (Environment.ProcessPath is not { } exePath) return;
+        HasStartupError = false;
+        try
+        {
+            WindowsStartup.SetEnabled(exePath, !StartsWithWindows);
+        }
+        catch (Exception ex)
+        {
+            ErrorLog.Write(ex, "windows startup");
+            HasStartupError = true;
+        }
+        RefreshWindowsStartup();
+        OnPropertyChanged(nameof(StartsWithWindows));
     }
 }

@@ -22,6 +22,11 @@ sealed class Program
                     Infrastructure.DefaultAppRegistration.Unregister();
                 return;
             }
+            if (args.Contains("--unregister-startup"))
+            {
+                Infrastructure.WindowsStartup.SetEnabled(exePath, false);
+                return;
+            }
         }
         App.LaunchFilePaths = args.Where(a => !a.StartsWith("--")).ToArray();
         if (!Interop.SingleInstance.TryAcquire())

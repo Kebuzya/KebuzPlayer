@@ -136,6 +136,16 @@
 
         <TextBlock Classes="mono" Text="{DynamicResource Settings.Windows}" FontSize="11" LetterSpacing="1.5"
                    Foreground="{DynamicResource Acc}" Margin="0,14,0,0" />
+        <StackPanel Spacing="4">
+            <CheckBox IsChecked="{Binding StartsWithWindows, Mode=OneWay}"
+                      Command="{Binding ToggleWindowsStartupCommand}"
+                      AutomationProperties.AutomationId="StartWithWindows"
+                      FontFamily="{StaticResource FontMono}" FontSize="12">
+                <TextBlock Text="{DynamicResource Settings.StartWithWindows}" TextWrapping="Wrap" />
+            </CheckBox>
+            <TextBlock Classes="mono dim" FontSize="12" TextWrapping="Wrap"
+                       IsVisible="{Binding HasStartupError}" Text="{DynamicResource Settings.StartupError}" />
+        </StackPanel>
         <StackPanel Spacing="6" IsEnabled="{Binding !IsPortableMode}">
             <TextBlock Classes="mono dim" FontSize="11"
                        IsVisible="{Binding IsRegisteredWithWindows}"

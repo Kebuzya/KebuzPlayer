@@ -35,6 +35,26 @@ public partial class MainWindow : Window
         };
         ShellNotifier.VisualizerFullscreenRequested += EnterVizFullscreen;
         Closed += (_, _) => ShellNotifier.VisualizerFullscreenRequested -= EnterVizFullscreen;
+        Activated += (_, _) =>
+        {
+            if (DataContext is MainWindowViewModel { CurrentPage: SettingsViewModel settings })
+                settings.RefreshWindowsStartup();
+        };
+    }
+
+    internal void ShowPlayer(MainWindowViewModel viewModel)
+    {
+        VizFullscreenHost.Content = new Controls.VisualizerPanel { Placement = Visualizer.VizPlacement.Tab };
+        DataContext = viewModel;
+        StartupProgress.IsIndeterminate = false;
+        StartupPanel.IsVisible = false;
+    }
+
+    internal void ShowStartupError(string message)
+    {
+        StartupProgress.IsIndeterminate = false;
+        StartupProgress.IsVisible = false;
+        StartupLabel.Text = Loc.F("App.StartupError", message);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)

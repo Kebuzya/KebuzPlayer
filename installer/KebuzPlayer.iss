@@ -92,6 +92,7 @@ Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#AppName}}"; C
 
 [UninstallRun]
 Filename: "{app}\{#AppExeName}"; Parameters: "--unregister-default-app"; RunOnceId: "UnregisterDefaultApp"; Flags: runhidden waituntilterminated skipifdoesntexist
+Filename: "{app}\{#AppExeName}"; Parameters: "--unregister-startup"; RunOnceId: "UnregisterStartup"; Flags: runhidden waituntilterminated skipifdoesntexist
 
 [Code]
 var
