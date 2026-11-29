@@ -7,8 +7,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
-using Avalonia.Media.Imaging;
-using Avalonia.VisualTree;
 using KebuzPlayer.Lang;
 using KebuzPlayer.Models;
 using KebuzPlayer.ViewModels;
@@ -73,37 +71,6 @@ public partial class RadioPanel : UserControl
         {
         }
         CopyStatus.Text = Loc.T(copied ? "Radio.AddressCopied" : "Radio.AddressCopyFailed");
-    }
-
-    private async void StationThumbnail_Attached(object? sender, VisualTreeAttachmentEventArgs e) =>
-        await LoadStationThumbnailAsync(sender);
-
-    private async void StationThumbnail_Changed(object? sender, EventArgs e) =>
-        await LoadStationThumbnailAsync(sender);
-
-    private async Task LoadStationThumbnailAsync(object? sender)
-    {
-        if (sender is not Image image || !image.IsAttachedToVisualTree()) return;
-        SetThumbnail(image, null);
-        if (image.DataContext is not RadioStation station || DataContext is not PlayerViewModel player) return;
-
-        var thumbnail = await player.LoadRadioThumbnailAsync(station.Address);
-        if (image.IsAttachedToVisualTree() && ReferenceEquals(image.DataContext, station))
-            SetThumbnail(image, thumbnail);
-        else
-            thumbnail?.Dispose();
-    }
-
-    private void StationThumbnail_Detached(object? sender, VisualTreeAttachmentEventArgs e)
-    {
-        if (sender is Image image) SetThumbnail(image, null);
-    }
-
-    private static void SetThumbnail(Image image, Bitmap? thumbnail)
-    {
-        var previous = image.Source as Bitmap;
-        image.Source = thumbnail;
-        previous?.Dispose();
     }
 
     private void RequestRemoval_Click(object? sender, RoutedEventArgs e)

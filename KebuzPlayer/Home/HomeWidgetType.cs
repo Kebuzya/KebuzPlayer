@@ -7,4 +7,5 @@ public enum HomeWidgetType
     Playlist,
     Resume,
     Visualizer,
+    Radio,
 }

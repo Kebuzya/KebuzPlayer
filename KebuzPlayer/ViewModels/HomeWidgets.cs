@@ -13,6 +13,15 @@ using KebuzPlayer.Lang;
 
 namespace KebuzPlayer.ViewModels;
 
+public sealed partial class RadioWidgetContent(PlayerViewModel player) : ViewModelBase
+{
+    public PlayerViewModel Player { get; } = player;
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task PlayAsync(RadioStation? station) =>
+        station == null ? Task.CompletedTask : Player.OpenRadioAsync(station.Address);
+}
+
 public abstract partial class TrackListWidgetContent : ViewModelBase, IDisposable
 {
     protected readonly LibraryService Library;

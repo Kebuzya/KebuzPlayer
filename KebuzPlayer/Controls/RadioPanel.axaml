@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:KebuzPlayer.Controls"
              xmlns:m="using:KebuzPlayer.Models"
              xmlns:vm="using:KebuzPlayer.ViewModels"
              x:Class="KebuzPlayer.Controls.RadioPanel"
@@ -34,10 +35,8 @@
                                             <Border Width="32" Height="32" VerticalAlignment="Center"
                                                     Background="{DynamicResource Inset2}"
                                                     BorderBrush="{DynamicResource BorderSoft}" BorderThickness="1">
-                                                <Image Stretch="UniformToFill"
-                                                       AttachedToVisualTree="StationThumbnail_Attached"
-                                                       DataContextChanged="StationThumbnail_Changed"
-                                                       DetachedFromVisualTree="StationThumbnail_Detached" />
+                                                <c:RadioStationThumbnail Stretch="UniformToFill"
+                                                    Player="{Binding $parent[ItemsControl].((vm:PlayerViewModel)DataContext)}" />
                                             </Border>
                                             <Grid Grid.Column="1" RowDefinitions="Auto,Auto" VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Name}" FontSize="12"

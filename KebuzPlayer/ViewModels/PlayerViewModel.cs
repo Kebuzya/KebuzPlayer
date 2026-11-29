@@ -101,6 +101,7 @@ public partial class PlayerViewModel : ViewModelBase
     public string LastRadioAddress { get; private set; } = "";
     public IReadOnlyList<RadioStation> RecentRadioStations => _settings.Current.RecentRadioStations;
     public bool HasRecentRadioStations => RecentRadioStations.Count > 0;
+    public event Action<string>? RadioCoverChanged;
 
     public PlayerViewModel(AudioService audio, LibraryService library, JsonSettingsService settings,
                            Infrastructure.CoverThumbCache thumbs)
@@ -114,7 +115,10 @@ public partial class PlayerViewModel : ViewModelBase
         RadioPreview = new CoverPreviewViewModel(library, settings, audio, _radioCovers);
         RadioPreview.CoverSaved += (_, _) =>
         {
-            if (_audio.RadioAddress is { } address) LoadRadioCover(address.GetLeftPart(UriPartial.Query));
+            if (_audio.RadioAddress is not { } address) return;
+            var key = address.GetLeftPart(UriPartial.Query);
+            LoadRadioCover(key);
+            RadioCoverChanged?.Invoke(key);
         };
         Equalizer = new EqualizerViewModel(audio, settings);
 

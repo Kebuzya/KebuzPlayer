@@ -107,6 +107,7 @@
     <x:String x:Key="Home.Menu.VizSettings">Visualizer settings…</x:String>
     <x:String x:Key="Home.NoData">NO DATA</x:String>
     <x:String x:Key="Home.NoHistory">NO HISTORY</x:String>
+    <x:String x:Key="Home.NoRadioStations">Use the Radio button to start a station</x:String>
     <x:String x:Key="Home.NoPlaylists">NO PLAYLISTS</x:String>
     <x:String x:Key="Home.NoTrack">NO TRACK</x:String>
     <x:String x:Key="Home.PickPlaylist">PICK A PLAYLIST</x:String>
@@ -319,4 +320,6 @@
     <x:String x:Key="Widget.Resume.Desc">last track and position</x:String>
     <x:String x:Key="Widget.Visualizer">Visualizer</x:String>
     <x:String x:Key="Widget.Visualizer.Desc">live spectrum render</x:String>
+    <x:String x:Key="Widget.Radio">Radio stations</x:String>
+    <x:String x:Key="Widget.Radio.Desc">quick access to recent stations</x:String>
 </ResourceDictionary>

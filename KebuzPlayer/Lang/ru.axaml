@@ -107,6 +107,7 @@
     <x:String x:Key="Home.Menu.VizSettings">Настройки визуализатора…</x:String>
     <x:String x:Key="Home.NoData">НЕТ ДАННЫХ</x:String>
     <x:String x:Key="Home.NoHistory">НЕТ ИСТОРИИ</x:String>
+    <x:String x:Key="Home.NoRadioStations">Включите станцию через кнопку «Радио»</x:String>
     <x:String x:Key="Home.NoPlaylists">НЕТ ПЛЕЙЛИСТОВ</x:String>
     <x:String x:Key="Home.NoTrack">НЕТ ТРЕКА</x:String>
     <x:String x:Key="Home.PickPlaylist">ВЫБОР ПЛЕЙЛИСТА</x:String>
@@ -319,4 +320,6 @@
     <x:String x:Key="Widget.Resume.Desc">последний трек и позиция</x:String>
     <x:String x:Key="Widget.Visualizer">Визуализатор</x:String>
     <x:String x:Key="Widget.Visualizer.Desc">живой рендер спектра</x:String>
+    <x:String x:Key="Widget.Radio">Радиостанции</x:String>
+    <x:String x:Key="Widget.Radio.Desc">быстрый запуск недавних станций</x:String>
 </ResourceDictionary>

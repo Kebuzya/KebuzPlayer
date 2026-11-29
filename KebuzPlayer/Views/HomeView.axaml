@@ -3,6 +3,7 @@
              xmlns:vm="using:KebuzPlayer.ViewModels"
              xmlns:c="using:KebuzPlayer.Controls"
              xmlns:home="using:KebuzPlayer.Home"
+             xmlns:m="using:KebuzPlayer.Models"
              x:Class="KebuzPlayer.Views.HomeView"
              x:DataType="vm:HomeViewModel">
     <UserControl.Styles>
@@ -295,6 +296,50 @@
                                                         <ListBox Classes="widgetList" ItemsSource="{Binding Tracks}"
                                                                  ItemTemplate="{StaticResource WidgetTrackRowTemplate}"
                                                                  DoubleTapped="WidgetList_DoubleTapped" />
+                                                    </Panel>
+                                                </DataTemplate>
+                                                <DataTemplate x:DataType="vm:RadioWidgetContent">
+                                                    <Panel>
+                                                        <TextBlock Classes="mono dim" Text="{DynamicResource Home.NoRadioStations}"
+                                                                   FontSize="11" TextWrapping="Wrap" TextAlignment="Center"
+                                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                   IsVisible="{Binding !Player.HasRecentRadioStations}" />
+                                                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                                                      IsVisible="{Binding Player.HasRecentRadioStations}">
+                                                            <ItemsControl ItemsSource="{Binding Player.RecentRadioStations}">
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate x:DataType="m:RadioStation">
+                                                                        <Button Classes="ghost" Margin="0,0,0,4" Padding="5,3"
+                                                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                                                Command="{Binding $parent[ItemsControl].((vm:RadioWidgetContent)DataContext).PlayCommand}"
+                                                                                CommandParameter="{Binding}" ToolTip.Tip="{Binding Address}"
+                                                                                AutomationProperties.Name="{Binding Name}"
+                                                                                AutomationProperties.AutomationId="HomeRadioStation">
+                                                                            <Grid ColumnDefinitions="28,*,Auto" ColumnSpacing="7">
+                                                                                <Border Width="28" Height="28" Background="{DynamicResource Inset2}"
+                                                                                        BorderBrush="{DynamicResource BorderSoft}" BorderThickness="1">
+                                                                                    <Panel>
+                                                                                        <Path Data="M3,0 L4,0 8,4 H12 V12 H0 V4 H6 Z M1,5 V11 H11 V5 Z M3,7 H7 V8 H3 Z M8,7 H9 V9 H8 Z"
+                                                                                              Fill="{DynamicResource TextDim}" Stretch="Uniform"
+                                                                                              Width="12" Height="12" HorizontalAlignment="Center"
+                                                                                              VerticalAlignment="Center" />
+                                                                                        <c:RadioStationThumbnail Stretch="UniformToFill"
+                                                                                            Player="{Binding $parent[ItemsControl].((vm:RadioWidgetContent)DataContext).Player}" />
+                                                                                    </Panel>
+                                                                                </Border>
+                                                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                                                    <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                                                    <TextBlock Classes="mono dim" Text="{Binding Address}"
+                                                                                               FontSize="11" TextTrimming="CharacterEllipsis" />
+                                                                                </StackPanel>
+                                                                                <Path Grid.Column="2" Data="M0,0 L9,5 0,10 Z" VerticalAlignment="Center"
+                                                                                      Fill="{DynamicResource Acc}" Stretch="None" Margin="0,0,3,0" />
+                                                                            </Grid>
+                                                                        </Button>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
+                                                        </ScrollViewer>
                                                     </Panel>
                                                 </DataTemplate>
                                                 <DataTemplate x:DataType="vm:PlaylistWidgetContent">

@@ -21,6 +21,7 @@ public partial class HomeViewModel : ViewModelBase, IDisposable
     private readonly AudioService _audio;
     private readonly CoverThumbCache _thumbs;
     private readonly JsonSettingsService _settings;
+    private readonly PlayerViewModel _player;
     private readonly Action<int> _openPlaylist;
 
     public ObservableCollection<HomeWidgetViewModel> Widgets { get; } = [];
@@ -29,12 +30,13 @@ public partial class HomeViewModel : ViewModelBase, IDisposable
     public IReadOnlyList<WidgetCatalogEntry> CatalogEntries { get; } = WidgetCatalog.Entries;
 
     public HomeViewModel(LibraryService library, AudioService audio, CoverThumbCache thumbs,
-                         JsonSettingsService settings, Action<int> openPlaylist)
+                         JsonSettingsService settings, PlayerViewModel player, Action<int> openPlaylist)
     {
         _library = library;
         _audio = audio;
         _thumbs = thumbs;
         _settings = settings;
+        _player = player;
         _openPlaylist = openPlaylist;
         LibraryNotifier.PlaylistDeleted += OnPlaylistDeleted;
         _ = LoadAsync();
@@ -73,6 +75,7 @@ public partial class HomeViewModel : ViewModelBase, IDisposable
         HomeWidgetType.Playlist when w.PlaylistId is int pid =>
             new PlaylistWidgetContent(_library, _audio, _thumbs, pid, _openPlaylist,
                 w is { Cols: 1, Rows: 1 }),
+        HomeWidgetType.Radio => new RadioWidgetContent(_player),
         _ => null,
     };
 

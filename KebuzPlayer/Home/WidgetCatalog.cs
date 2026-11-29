@@ -30,6 +30,9 @@ public static class WidgetCatalog
         new(HomeWidgetType.Visualizer, "Widget.Visualizer", "Widget.Visualizer.Desc",
             Geometry.Parse("M1,9 L3,9 3,14 1,14 Z M4.75,5 L6.75,5 6.75,14 4.75,14 Z M8.5,7 L10.5,7 10.5,14 8.5,14 Z M12.25,2 L14.25,2 14.25,14 12.25,14 Z M16,6 L18,6 18,14 16,14 Z"),
             [new(2, 1), new(3, 1), new(2, 2), new(3, 2)]),
+        new(HomeWidgetType.Radio, "Widget.Radio", "Widget.Radio.Desc",
+            Geometry.Parse("M5,1 L6,2.4 12.6,6 17,6 17,17 1,17 1,6 9.7,6 Z M3,8 L3,15 15,15 15,8 Z M5,10 L10,10 10,11.5 5,11.5 Z M12,10 L13.5,10 13.5,13.5 12,13.5 Z"),
+            [new(2, 1), new(2, 2), new(2, 3)]),
     ];
 
     public static WidgetCatalogEntry Get(HomeWidgetType type)

@@ -105,7 +105,7 @@ public partial class MainWindowViewModel : ViewModelBase
         [
             new("Tab.Home",
                 Geometry.Parse("M2,11 L6,11 6,17 2,17 Z M7,6 L11,6 11,17 7,17 Z M12,1 L16,1 16,17 12,17 Z"),
-                () => new HomeViewModel(library, audio, thumbs, settings, id => OpenPlaylist(playlistsTab, id))),
+                () => new HomeViewModel(library, audio, thumbs, settings, Player, id => OpenPlaylist(playlistsTab, id))),
             new("Tab.Library",
                 Geometry.Parse("M1,3 L17,3 17,5.4 1,5.4 Z M1,7.8 L12,7.8 12,10.2 1,10.2 Z M1,12.6 L15,12.6 15,15 1,15 Z"),
                 () => new LibraryViewModel(library, audio, settings, thumbs)),
